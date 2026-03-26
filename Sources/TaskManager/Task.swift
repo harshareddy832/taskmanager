@@ -38,12 +38,16 @@ struct Task: Identifiable, Codable, Equatable {
     var priority: Priority
     let createdAt: Date
     var completedAt: Date?
+    var dueDate: Date?
+    var notes: String?
 
-    init(title: String, priority: Priority) {
+    init(title: String, priority: Priority, dueDate: Date? = nil) {
         self.id = UUID()
         self.title = title
         self.priority = priority
         self.createdAt = .now
         self.completedAt = nil
+        self.dueDate = dueDate
+        self.notes = nil
     }
 }
